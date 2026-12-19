@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="cover.css">
+  <script defer src="en.js"></script>
+  <script defer src="cover.js"></script>
+</head>
+<body>
+  <main>
+    <div class="cover">
+      <svg class="stamp" viewBox="0 0 180 106" aria-hidden="true">
+        <path d="M2 5L178 5 M2 29L53 29 M129 29L178 29 M2 54H44 M136 54H178 M2 78H52 M128 78H178 M2 102L178 102"/>
+        <path d="M48 37 C75 -17 147 5 134 60 Q127 94 85 95 C151 91 153 6 91 6 Q64 7 48 37" fill="currentColor" stroke-width=".6"/>
+        <text x="59" y="70" stroke="none">12</text>
+      </svg>
+      <header>
+        <h1 data-label="title"></h1>
+        <p data-label="motto"></p>
+      </header>
+      <nav>
+        <button data-label="lesson"><span></span></button>
+        <button data-label="resume" disabled><span></span></button>
+        <button data-label="work"><span></span></button>
+        <button data-label="guide"><span></span></button>
+        <button data-label="settings"><span></span></button>
+        <button data-label="about"><span></span></button>
+      </nav>
+      <button class="next" data-label="next">
+        <span></span>
+        <svg viewBox="0 0 100 40" aria-hidden="true">
+          <path d="M3 34 Q41 13 92 15 M76 3L94 15Q86 18 75 29"/>
+        </svg>
+      </button>
+    </div>
+  </main>
+  <dialog aria-labelledby="choice" aria-describedby="message">
+    <h2 id="choice"></h2>
+    <p id="message" data-label="pending"></p>
+    <form method="dialog"><button data-label="close"></button></form>
+  </dialog>
+</body>
+</html>

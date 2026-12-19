@@ -1,0 +1,135 @@
+@font-face {
+  font-family: Ink;
+  src: url("assets/ink.ttf") format("truetype");
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 43% 35%, #f8f6ed, #e4dfd0);
+  color: #103915;
+}
+main {
+  width: min(97vw, 60vh, 660px);
+  width: min(97vw, 60svh, 660px);
+  container-type: inline-size;
+  margin: 1vh auto;
+  background: #f8eac4;
+  border-radius: 1.3% 4.5% 4.5% 1.3% / 1% 3% 3% 1%;
+  box-shadow: 0 1px #ae9466, 1px 3px #efe3bf, 1px 4px #b59e6c,
+    2px 6px #e4d5a9, 2px 7px #9f8a64, 4px 10px 10px #422e1052, 10px 18px 42px #271e0b33;
+}
+.cover {
+  position: relative;
+  height: clamp(158cqw, 95svh, 204cqw);
+  overflow: hidden;
+  border-radius: inherit;
+  background: url("assets/fold.svg") right bottom / 21% auto no-repeat,
+    linear-gradient(90deg,#34451275, #f8ffb859 1.4%,#657d3130 2.5%,transparent 4%),
+    linear-gradient(105deg,#b5e682, #a8db70 40%, #b0e37b 77%,#a3d66e);
+  box-shadow: inset -2px 2px 1px #fffbc1, inset 1px -1px 2px #e0f1a7;
+}
+.cover::after, body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("assets/grain.webp") repeat 0 0 / 68cqw;
+  mix-blend-mode: soft-light;
+  opacity: .83;
+}
+body::before { position: fixed; background-size: 380px; opacity: .36 }
+svg { display: block; stroke: currentColor; stroke-linecap: round; fill: none }
+.stamp { position: absolute; width: 22%; top: 6%; right: 8%; stroke-width: 1.6 }
+.stamp text { font: 64px Ink; fill: currentColor }
+header { position: absolute; top: 18%; width: 100%; text-align: center }
+h1 { font: 400 13.5cqw/1 Ink; margin: 0; white-space: nowrap; transform: translateX(-1%) }
+header p {
+  font: italic 3.65cqw/1.3 Georgia, "Times New Roman", serif;
+  margin: 4.2cqw 0 0;
+  letter-spacing: .018em;
+}
+nav {
+  position: absolute;
+  top: 35.5%;
+  left: 16%;
+  width: 68%;
+  height: 41%;
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+}
+button {
+  position: relative;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+nav button {
+  font: 400 8.1cqw/1 Ink;
+  border-bottom: max(1px, .2cqw) solid #1b431fe0;
+  white-space: nowrap;
+}
+nav button:first-child { font-size: 9cqw; -webkit-text-stroke: .13cqw }
+button:disabled { color: #163c1b88; cursor: default }
+button:focus-visible { outline: 3px solid #17397b; outline-offset: 2px }
+@media (hover:hover) {
+  nav button:enabled:hover { background: #fff9af55 }
+  .next:hover { color: #416411 }
+}
+button:enabled:active { background: #fff9af77 }
+.next {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  width: 38%;
+  height: 12%;
+  font: 8.4cqw/1 Ink;
+  transform: rotate(-12deg);
+}
+.next svg { width: 34%; margin: 1.5cqw auto 0; stroke-width: 3; transform: rotate(12deg) }
+dialog {
+  text-align: center;
+  background: #fffae7;
+  color: inherit;
+  border: 0;
+  border-radius: 8px;
+  padding: 26px;
+  box-shadow: 2px 6px 24px #12260a47;
+  font: 17px/1.4 Georgia, serif;
+}
+dialog::backdrop { background: #142d1866 }
+dialog h2 { margin: 0 }
+dialog button { background: #214525; color: white; padding: 12px 24px; font: inherit; border-radius: 5px }
+nav span, .next span { display: inline-block; transform: scaleX(1.18); word-spacing: .14em }
+nav button { -webkit-text-stroke: .04cqw }
+h1 { -webkit-text-stroke: .03cqw }
+.next { white-space: nowrap }
+
+@media (orientation: portrait) and (max-width: 480px) {
+  header { top: 17% }
+  header p { font-size: 4cqw; margin-top: 5cqw }
+  nav { top: 34%; height: 45% }
+}
+
+/* Keep all six lines reachable on short, wide screens. */
+@media (orientation: landscape) and (max-height: 720px) {
+  main { width: min(96vw, 155svh) }
+  .cover { height: max(345px, 94svh); background-size: 13% auto, auto, auto }
+  .stamp { width: 13%; right: 4%; top: 6% }
+  header { top: 3% }
+  h1 { font-size: 7.5cqw }
+  header p { font-size: 2.55cqw; margin-top: 1.8cqw }
+  nav { width: 46%; left: 27%; top: 25%; height: 70% }
+  nav button { font-size: 4.9cqw; -webkit-text-stroke: .025cqw }
+  nav button:first-child { font-size: 5.5cqw; -webkit-text-stroke: .08cqw }
+  .next { right: 2%; bottom: 11%; width: 21%; font-size: 4.9cqw; height: 18% }
+  .next svg { margin-top: 1cqw }
+}
