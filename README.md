@@ -1,6 +1,8 @@
 # Living Notebook
 Cosmo Hacks 2026 · Middle & High School · Stage 2
 
+[Download the offline app](https://github.com/cryptomen22/living-notebook/raw/refs/heads/main/Living-Notebook.html) · [Desktop video](previews/preview.mp4) · [Phone video (Chromium emulation)](previews/phone.mp4)
+
 Open index.html with its adjacent files in a modern browser. All assets are local.
 Alternatively, from the repository root run
 
