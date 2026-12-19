@@ -165,6 +165,18 @@ with TemporaryDirectory() as tmp, sync_playwright() as playwright:
     page.goto(url)
     keyboard(page)
     print('PASS keyboard')
+    # Keyboard navigation can interrupt a running turn. Wait for its final frame.
+    page.locator('.turn-layer').wait_for(state='detached')
+    for selector, count in [('[data-page="5"]', 5), ('#previous', 1),
+                            ('#contents', 4), ('#previous', 1), ('.next', 1)]:
+        assert page.evaluate("""s => {
+            document.querySelector(s).click();
+            return document.querySelectorAll('.turn-sheet').length;
+        }""", selector) == count
+        page.locator('.turn-layer').wait_for(state='detached')
+        assert page.evaluate('!document.body.classList.contains("turning")')
+    assert page.locator('#index').is_visible()
+    print('PASS animation and cleanup')
     server.shutdown()
     browser.close()
     assert not errors, errors

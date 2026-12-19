@@ -1,4 +1,4 @@
-#book {
+:is(#book,[data-copy="book"]) {
   --ink: #203f39;
   --accent: #216648;
   --pad: clamp(22px, 4.3vw, 65px);
@@ -12,12 +12,12 @@
   box-shadow: inset 0 0 3px #4c7138, 0 2px 1px #537740, 0 10px 30px #45351c42;
   font: clamp(17px, 1.7vw, 24px)/1.25 Georgia, "Times New Roman", serif;
 }
-#book [hidden] { display: none }
-#book button { font: inherit; min-height: 44px; min-width: 44px }
-#book button:focus-visible { outline-offset: -2px }
-#book h2:focus { outline: none }
-#book h2:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px }
-#book h2, #book h3 { margin: 0; font-weight: 400 }
+:is(#book,[data-copy="book"]) [hidden] { display: none }
+:is(#book,[data-copy="book"]) button { font: inherit; min-height: 44px; min-width: 44px }
+:is(#book,[data-copy="book"]) button:focus-visible { outline-offset: -2px }
+:is(#book,[data-copy="book"]) h2:focus { outline: none }
+:is(#book,[data-copy="book"]) h2:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px }
+:is(#book,[data-copy="book"]) h2, :is(#book,[data-copy="book"]) h3 { margin: 0; font-weight: 400 }
 .paper {
   position: relative;
   display: grid;
@@ -43,25 +43,25 @@
 .paper::after {
   background: linear-gradient(90deg,transparent 45%,#9f7e4511 48%,#805c2e33 49.7%,#78542c66 50%,#fffef4 50.25%,#855c2422 50.8%,transparent 54%);
 }
-#index, .panels { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
+:is(#index,[data-copy="index"]), .panels { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
 .leaf {
   min-width: 0;
   padding-inline: var(--pad);
 
 }
-#index .leaf {
+:is(#index,[data-copy="index"]) .leaf {
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
   padding-top: var(--gap);
   gap: var(--gap);
 }
-#index-title { font-size: clamp(25px, 2.6vw, 40px); color: var(--accent) }
-#index-title em { font: clamp(52px, 5.8vw, 82px)/1 Ink }
-#geometry { --mark: #bde890ab }
-#algebra { --mark: #f6d584a8 }
-#physics { --mark: #acd6edab }
-#index h3 {
+:is(#index-title,[data-copy="index-title"]) { font-size: clamp(25px, 2.6vw, 40px); color: var(--accent) }
+:is(#index-title,[data-copy="index-title"]) em { font: clamp(52px, 5.8vw, 82px)/1 Ink }
+:is(#geometry,[data-copy="geometry"]) { --mark: #bde890ab }
+:is(#algebra,[data-copy="algebra"]) { --mark: #f6d584a8 }
+:is(#physics,[data-copy="physics"]) { --mark: #acd6edab }
+:is(#index,[data-copy="index"]) h3 {
   display: table;
   font-size: 1.33em;
   font-style: italic;
@@ -69,7 +69,7 @@
   margin-bottom: .3em;
   background: linear-gradient(177deg,transparent 40%, var(--mark) 41% 82%, transparent 84%);
 }
-#index button {
+:is(#index,[data-copy="index"]) button {
   display: flex;
   align-items: center;
   width: 100%;
@@ -78,14 +78,14 @@
   padding: 0 .2em;
   min-height: clamp(44px, 6.3svh, 68px);
 }
-#index button::before {
+:is(#index,[data-copy="index"]) button::before {
   content: "";
   flex: 1;
   border-bottom: 2px dotted #5478687d;
   transform: translateY(.28em);
 }
-#index button span { order: -1 }
-#index button b {
+:is(#index,[data-copy="index"]) button span { order: -1 }
+:is(#index,[data-copy="index"]) button b {
   color: var(--accent);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -97,28 +97,28 @@
   color: #315b4e;
   transform: rotate(-4deg);
 }
-#book footer {
+:is(#book,[data-copy="book"]) footer {
   display: flex;
   justify-content: space-between;
   padding: calc(var(--gap) * .6) var(--pad);
   color: var(--accent);
   font-style: italic;
 }
-#book footer button { display: flex; align-items: center; gap: .45em; padding: 0 .15em }
-#book footer svg { width: 1.65em; stroke-width: 2.4 }
-#lesson { display: flex; flex-direction: column }
+:is(#book,[data-copy="book"]) footer button { display: flex; align-items: center; gap: .45em; padding: 0 .15em }
+:is(#book,[data-copy="book"]) footer svg { width: 1.65em; stroke-width: 2.4 }
+:is(#lesson,[data-copy="lesson"]) { display: flex; flex-direction: column }
 .heading {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
   padding: 0 var(--pad);
 }
-#lesson-title {
+:is(#lesson-title,[data-copy="lesson-title"]) {
   font-size: clamp(24px, 3.1vw, 44px);
   padding: var(--gap) .7em 0 0;
   font-style: italic;
 }
-#contents {
+:is(#contents,[data-copy="contents"]) {
   justify-self: end;
   padding: .55em .9em 1em;
   background: #275841;
@@ -126,8 +126,8 @@
   color: #fffced;
   font-size: .9em;
 }
-#contents:focus-visible { outline-color: #ffdc76; outline-offset: -4px }
-#tabs { display: none }
+:is(#contents,[data-copy="contents"]):focus-visible { outline-color: #ffdc76; outline-offset: -4px }
+:is(#tabs,[data-copy="tabs"]) { display: none }
 .panels { flex: 1; min-height: 165px }
 .panels .leaf { display: grid; align-content: center; justify-items: center; gap: .6em }
 .panels svg { width: clamp(80px, 13vw, 170px); stroke-width: 2; stroke-linejoin: round; transform: rotate(-5deg) }
@@ -144,43 +144,90 @@
   text-transform: uppercase;
 }
 @media (hover:hover) {
-  #index button:hover, #book footer button:enabled:hover { background: #c1e58673 }
-  #contents:hover { background: #3b7152 }
+  :is(#index,[data-copy="index"]) button:hover, :is(#book,[data-copy="book"]) footer button:enabled:hover { background: #c1e58673 }
+  :is(#contents,[data-copy="contents"]):hover { background: #3b7152 }
 }
 @media (max-height: 580px) and (min-width: 560px) {
-  #book { --gap: 8px; margin-block: 4px }
-  #index-title em { font-size: 40px }
-  #index h3 { font-size: 1.15em; margin: 0 }
-  #book footer { padding-block: 0 }
+  :is(#book,[data-copy="book"]) { --gap: 8px; margin-block: 4px }
+  :is(#index-title,[data-copy="index-title"]) em { font-size: 40px }
+  :is(#index,[data-copy="index"]) h3 { font-size: 1.15em; margin: 0 }
+  :is(#book,[data-copy="book"]) footer { padding-block: 0 }
   .sketch { max-height: 16svh }
   .panels { min-height: 132px }
   .panels svg { width: 75px }
-  #lesson-title { font-size: 23px }
+  :is(#lesson-title,[data-copy="lesson-title"]) { font-size: 23px }
 }
 @media (max-width: 559px) {
-  #book { --pad: clamp(16px, 5vw, 28px); --gap: 12px; font-size: 18px; margin-block: 9px }
+  :is(#book,[data-copy="book"]) { --pad: clamp(16px, 5vw, 28px); --gap: 12px; font-size: 18px; margin-block: 9px }
   .paper { min-height: calc(100svh - 34px); background-size: 100% 100%, 18px 18px, 18px 18px }
   .paper::after { display: none }
-  #index, .panels { grid-template-columns: 1fr }
-  #index { align-content: space-evenly }
-  #index .leaf { justify-content: start }
-  #index-title em { font-size: 46px }
-  #index h3 { margin: 0 }
-  #index button { min-height: 44px }
+  :is(#index,[data-copy="index"]), .panels { grid-template-columns: 1fr }
+  :is(#index,[data-copy="index"]) { align-content: space-evenly }
+  :is(#index,[data-copy="index"]) .leaf { justify-content: start }
+  :is(#index-title,[data-copy="index-title"]) em { font-size: 46px }
+  :is(#index,[data-copy="index"]) h3 { margin: 0 }
+  :is(#index,[data-copy="index"]) button { min-height: 44px }
   .sketch { display: none }
-  #book footer { font-size: clamp(15px, 4.4vw, 18px); padding-inline: 12px }
+  :is(#book,[data-copy="book"]) footer { font-size: clamp(15px, 4.4vw, 18px); padding-inline: 12px }
   .heading { grid-template-columns: 1fr auto; min-height: 100px }
-  #lesson-title { font-size: clamp(22px, 6vw, 30px) }
-  #contents { padding-inline: .6em }
-  #tabs { display: flex; margin: 12px var(--pad); background: #f9f8eb; border: 1px solid #779e85 }
-  #tabs button { flex: 1; color: var(--accent) }
-  #tabs [aria-selected=true] { background: #dbefbe; box-shadow: inset 0 -3px var(--accent); font-weight: bold }
+  :is(#lesson-title,[data-copy="lesson-title"]) { font-size: clamp(22px, 6vw, 30px) }
+  :is(#contents,[data-copy="contents"]) { padding-inline: .6em }
+  :is(#tabs,[data-copy="tabs"]) { display: flex; margin: 12px var(--pad); background: #f9f8eb; border: 1px solid #779e85 }
+  :is(#tabs,[data-copy="tabs"]) button { flex: 1; color: var(--accent) }
+  :is(#tabs,[data-copy="tabs"]) [aria-selected=true] { background: #dbefbe; box-shadow: inset 0 -3px var(--accent); font-weight: bold }
   .panels svg { width: 125px }
   .status { align-self: center }
 }
 @media (min-width: 560px) and (max-height: 455px) {
-  #index .leaf { padding-top: 3px; gap: 3px }
-  #index h3 { line-height: 1.05 }
-  #index button { min-height: 42px }
-  #index .leaf:first-child { gap: 8px }
+  :is(#index,[data-copy="index"]) .leaf { padding-top: 3px; gap: 3px }
+  :is(#index,[data-copy="index"]) h3 { line-height: 1.05 }
+  :is(#index,[data-copy="index"]) button { min-height: 42px }
+  :is(#index,[data-copy="index"]) .leaf:first-child { gap: 8px }
+}
+
+/* The real controls keep their focus while inert paper copies move above them. */
+body.turning > main { opacity: 0; pointer-events: none }
+.turn-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+.turn-stage, .turn-sheet, .turn-face, .turn-copy, .turn-shade {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+}
+.turn-stage { transform-origin: 0 0 }
+.turn-sheet { transform-style: preserve-3d }
+.turn-face {
+  overflow: hidden;
+  border-radius: 0 10px 10px 0;
+  background: #fffdf2;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 2px 3px 8px #44311938, 0 0 1px #7b6445;
+}
+.turn-left { border-radius: 10px 0 0 10px }
+.turn-back { transform-origin: center; transform: rotateY(180deg) }
+.turn-face .turn-copy {
+  margin: 0;
+  inset: 0 auto auto 0;
+  transform-origin: 0 0;
+}
+.turn-blank {
+  padding: 6% 8%;
+  background:
+    linear-gradient(90deg, transparent 94%,#799db429 94%) 0 0 / 18px 18px,
+    linear-gradient(transparent 94%,#799db429 94%) 0 0 / 18px 18px,
+    linear-gradient(100deg,#e6dfc7,#fffdf2 11%,#f9f6e9 98%,#ded3b4);
+  font: italic clamp(17px,2vw,32px) Georgia,serif;
+  color: #315348;
+  border-block: 3px solid #e3ddc9;
+  border-inline: 1px solid #c7bc9d;
+}
+.turn-shade {
+  background: linear-gradient(90deg,#3f2c1170,transparent 14%,#fff7d94a 43%,#47301852 100%);
+  opacity: 0;
 }

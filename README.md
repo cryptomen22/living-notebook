@@ -20,3 +20,6 @@ All 11 lesson spreads are marked Coming soon. They show the two work areas only.
 With Python Playwright and Chromium installed, run `python3 tools/check_navigation.py` from the repository root. The script uses a temporary export and a loopback server. It checks touch emulation, layout, navigation, tab state and keyboard focus. This is not a physical-device or Safari test.
 
 See [the roadmap](docs/PROJECT_PLAN.md) and [credits](docs/CREDITS.md).
+
+## Page turns
+The cover swings around the spine. Adjacent spreads turn a single leaf. Longer jumps fan up to six sheets in one overlapping motion (five for 01 → 05). The animation uses inert copies of the pages, without changing lesson state. Changing orientation or enabling reduced motion during a turn immediately reveals the destination.
