@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160">
+  <defs>
+    <linearGradient id="paper" x1=".28" y1=".32" x2=".8" y2=".95">
+      <stop stop-color="#947335"/><stop offset=".53" stop-color="#baa369"/>
+      <stop offset=".82" stop-color="#f4ecc9"/><stop offset="1" stop-color="#fff9de"/>
+    </linearGradient>
+    <linearGradient id="curl" x1=".38" y1=".41" x2=".66" y2=".8">
+      <stop stop-color="#fffef1"/><stop offset=".48" stop-color="#fbf5d9"/>
+      <stop offset=".69" stop-color="#e7d8a6"/><stop offset=".84" stop-color="#bca469"/>
+      <stop offset="1" stop-color="#fff2c0"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <path d="M0 160 C90 157 13 99 107 69 Q180 46 180 0 V160Z" fill="url(#paper)"/>
+  <path d="M25 157 Q135 122 178 24 Q98 101 25 157" fill="#5c4619" filter="url(#blur)"/>
+  <path d="M0 160 C90 157 13 99 107 69 Q180 46 180 0 C176 59 66 151 0 160" fill="url(#curl)" stroke="#fffadd" stroke-width="1.4"/>
+</svg>
