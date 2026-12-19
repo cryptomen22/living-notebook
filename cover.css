@@ -122,7 +122,7 @@ h1 { -webkit-text-stroke: .03cqw }
 /* Keep all six lines reachable on short, wide screens. */
 @media (orientation: landscape) and (max-height: 720px) {
   main { width: min(96vw, 155svh) }
-  .cover { height: max(345px, 94svh); background-size: 13% auto, auto, auto }
+  .cover { height: max(300px, 94svh); background-size: 13% auto, auto, auto }
   .stamp { width: 13%; right: 4%; top: 6% }
   header { top: 3% }
   h1 { font-size: 7.5cqw }
@@ -132,4 +132,9 @@ h1 { -webkit-text-stroke: .03cqw }
   nav button:first-child { font-size: 5.5cqw; -webkit-text-stroke: .08cqw }
   .next { right: 2%; bottom: 11%; width: 21%; font-size: 4.9cqw; height: 18% }
   .next svg { margin-top: 1cqw }
+}
+@media (orientation: landscape) and (max-height: 355px) {
+  nav { top: 24%; height: 72% }
+  nav button { font-size: 4.6cqw }
+  nav button:first-child { font-size: 5cqw }
 }
