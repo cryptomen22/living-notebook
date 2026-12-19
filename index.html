@@ -7,9 +7,11 @@
   <title></title>
   <link rel="stylesheet" href="cover.css">
   <link rel="stylesheet" href="book.css">
+  <link rel="stylesheet" href="cube.css">
   <script defer src="en.js"></script>
   <script defer src="cover.js"></script>
   <script defer src="folios.js"></script>
+  <script defer src="cube.js"></script>
   <script defer src="book.js"></script>
 </head>
 <body>
@@ -77,6 +79,28 @@
         </div>
         <div class="panels">
           <section id="model" class="leaf" aria-labelledby="explore">
+            <div class="cube-view" hidden>
+              <h3 data-label="cube"></h3>
+              <div class="cube-scene">
+                <svg class="cube-drawing" viewBox="-210 -210 420 420" role="img">
+                  <g class="projection"></g>
+                  <g class="cube-fallback">
+                    <path d="M-116 -52 -12 -107 116 -63 12 -8Z" fill="#d6eeb0"/>
+                    <path d="M-116 -52 12 -8 12 119 -116 75Z" fill="#a3d9ac"/>
+                    <path d="M12 -8 116 -63 116 64 12 119Z" fill="#66b094"/>
+                    <path d="M-116 75 -12 20 116 64 M-12 20V-107" stroke-dasharray="6 6"/>
+                    <text x="-68" y="136">a</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="cube-caption">
+                <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M9 6C-4 9 1 19 18 19S39 9 27 6M14 14l5 5-5 4"/></svg>
+                <span></span>
+              </div>
+              <div class="mobile-edge">
+                <div class="edge-reading"></div>
+              </div>
+            </div>
             <svg data-subject="algebra" viewBox="0 0 120 120" aria-hidden="true">
               <path d="M10 91 H111 L104 85 M111 91 L104 97 M27 108 V9 L21 16 M27 9 L33 16"/>
               <path d="M11 28 Q54 158 102 13" stroke="#327095" stroke-width="3"/>
@@ -95,6 +119,43 @@
             <h3></h3>
           </section>
           <section id="calculator" class="leaf" aria-labelledby="calculate">
+            <div class="cube-calc" hidden>
+              <div class="edge-controls">
+                <div class="edge-line">
+                  <label for="edge" data-label="edge"></label>
+                  <button type="button" class="reset-cube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
+                    <span data-label="reset"></span>
+                  </button>
+                </div>
+                <div class="edge-tools">
+                  <div class="edge-field">
+                    <i aria-hidden="true">a =</i>
+                    <input id="edge" type="text" value="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edge-error">
+                  </div>
+                  <input class="edge-range" type="range" min="0.1" max="10" step="any" value="2">
+                </div>
+                <div id="edge-error" class="edge-error" role="alert"></div>
+              </div>
+              <div class="cube-results" aria-live="polite" aria-atomic="true">
+                <div class="result area">
+                  <div class="result-heading">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4H28V28H4Z" fill="#b6e294"/><path d="M4 18 18 4M4 26 26 4M10 28 28 10M18 28 28 18" opacity=".55"/></svg>
+                    <h3 data-label="surface"></h3>
+                    <i>S = 6a²</i>
+                  </div>
+                  <div class="equation"><span></span> <output for="edge"></output></div>
+                </div>
+                <div class="result volume">
+                  <div class="result-heading">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2 29 8 16 15Z" fill="#cae4fc"/><path d="M3 8 16 15V30L3 23Z" fill="#a6d9ee"/><path d="M16 15 29 8V23L16 30Z" fill="#7dbad2"/></svg>
+                    <h3 data-label="volume"></h3>
+                    <i>V = a³</i>
+                  </div>
+                  <div class="equation"><span></span> <output for="edge"></output></div>
+                </div>
+              </div>
+            </div>
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <g transform="rotate(8 60 60)">
                 <rect x="26" y="13" width="70" height="94" rx="7" fill="#96c8de44"/>

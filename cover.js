@@ -9,11 +9,10 @@ for (const element of document.querySelectorAll('[data-label]')) {
   if (element.disabled) {
     element.title = en.empty;
     element.setAttribute('aria-label', en[key] + '. ' + en.empty);
-  } else if (key !== 'next' && element.matches('button') && !notice.contains(element)) {
+  } else if (key !== 'next' && key !== 'lesson' && element.matches('button') && !notice.contains(element)) {
     element.setAttribute('aria-haspopup', 'dialog');
     element.addEventListener('click', () => {
       choice.textContent = en[key];
-      document.querySelector('#message').textContent = key === 'lesson' ? en.lessonPending : en.pending;
       notice.showModal();
     });
   }

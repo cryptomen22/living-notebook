@@ -21,8 +21,8 @@
   find('#index-title em').textContent = en.contents;
   contents.textContent = en.contents;
   find('#forward span').textContent = en.next;
-  find('#model h3').textContent = en.model;
-  find('#calculator h3').textContent = en.calculator;
+  find('#model > h3').textContent = en.model;
+  find('#calculator > h3').textContent = en.calculator;
   find('.status').textContent = en.pending;
 
   for (const group of en.groups) {
@@ -48,6 +48,7 @@
   // Keep both panels mounted when switching tabs or rotating the device.
   function selectTab(active) {
     selected = active;
+    if (current === 3) cube.placeSlider(narrow.matches && selected === 0);
     tabs.forEach((tab, i) => {
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       const chosen = i === active;
@@ -83,6 +84,7 @@
     finishTurn();
     const before = reduce.matches ? null : snapshot(from ? book : front);
     current = page;
+    cube.setActive(page === 3, from === 0);
     front.hidden = page !== 0;
     book.hidden = page === 0;
     index.hidden = page !== 1;
@@ -158,7 +160,7 @@
     const reverse = from > to;
     const [low, high] = reverse ? [after, before] : [before, after];
     const cover = Math.min(from, to) === 0;
-    const spreads = route(low, high, Math.min(from, to), Math.max(from, to));
+    const spreads = cover ? [low, high] : route(low, high, Math.min(from, to), Math.max(from, to));
     const single = narrow.matches;
     const { width, height, x, y } = high.rect;
     const leafWidth = single ? width : width / 2;
@@ -260,6 +262,7 @@
     travel.onfinish = () => { if (active === layer) finishTurn(); };
   }
 
+  find('[data-label="lesson"]').addEventListener('click', () => show(3));
   open.addEventListener('click', () => show(1));
   contents.addEventListener('click', () => show(1));
   previous.addEventListener('click', () => show(current - 1));

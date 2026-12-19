@@ -60,7 +60,7 @@ const folios = (() => {
     drawing.className = 'diagram';
     drawing.innerHTML = '<svg viewBox="0 0 200 160">' + drawings[n] + '</svg>';
     slot('em', formula);
-    slot('small', en.pending);
+    slot('small', n === 3 ? en.cube : en.pending);
     if (!left && !single) node.classList.add('folio-math');
   }
   return { draw };
