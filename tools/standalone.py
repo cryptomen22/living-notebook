@@ -11,7 +11,7 @@ for name, mime in [('grain.webp','image/webp'), ('fold.svg','image/svg+xml'), ('
     data = b64encode(path.read_bytes()).decode()
     css = css.replace(str(path), f'data:{mime};base64,{data}')
 html = html.replace('<link rel="stylesheet" href="cover.css">',f'<style>{css}</style>')
-for name in ['en.js','cover.js','book.js']:
+for name in ['en.js','cover.js','folios.js','book.js']:
     html = html.replace(f'  <script defer src="{name}"></script>\n','')
     html = html.replace('</body>',f'<script>{Path(name).read_text()}</script>\n</body>')
 Path(argv[1]).write_text(html)

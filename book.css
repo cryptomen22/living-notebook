@@ -194,13 +194,13 @@ body.turning > main { opacity: 0; pointer-events: none }
   overflow: hidden;
   pointer-events: none;
 }
-.turn-stage, .turn-sheet, .turn-face, .turn-copy, .turn-shade {
+.turn-stage, .turn-face, .turn-copy, .turn-shade {
   position: absolute;
   inset: 0;
   transform-origin: left center;
 }
 .turn-stage { transform-origin: 0 0 }
-.turn-sheet { transform-style: preserve-3d }
+.turn-sheet { display: contents }
 .turn-face {
   overflow: hidden;
   border-radius: 0 10px 10px 0;
@@ -209,25 +209,46 @@ body.turning > main { opacity: 0; pointer-events: none }
   -webkit-backface-visibility: hidden;
   box-shadow: 2px 3px 8px #44311938, 0 0 1px #7b6445;
 }
-.turn-left { border-radius: 10px 0 0 10px }
-.turn-back { transform-origin: center; transform: rotateY(180deg) }
+.turn-left { border-radius: 10px 0 0 10px; transform-origin: right center }
+
 .turn-face .turn-copy {
   margin: 0;
   inset: 0 auto auto 0;
   transform-origin: 0 0;
 }
-.turn-blank {
-  padding: 6% 8%;
-  background:
-    linear-gradient(90deg, transparent 94%,#799db429 94%) 0 0 / 18px 18px,
-    linear-gradient(transparent 94%,#799db429 94%) 0 0 / 18px 18px,
-    linear-gradient(100deg,#e6dfc7,#fffdf2 11%,#f9f6e9 98%,#ded3b4);
-  font: italic clamp(17px,2vw,32px) Georgia,serif;
-  color: #315348;
-  border-block: 3px solid #e3ddc9;
-  border-inline: 1px solid #c7bc9d;
-}
 .turn-shade {
   background: linear-gradient(90deg,#3f2c1170,transparent 14%,#fff7d94a 43%,#47301852 100%);
   opacity: 0;
 }
+.turn-sheet .turn-face {
+  box-shadow: 0 3px 12px #3d2e1938, 0 0 2px #6b583c;
+}
+.turn-left .turn-shade { transform-origin: center; transform: scaleX(-1) }
+.folio {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  text-align: center;
+  padding: 2% 4%;
+  container-type: inline-size;
+  border: 1px solid #cdbf9f;
+  color: #224940;
+  background:
+    linear-gradient(90deg, transparent 94%, #799db429 94%) 0 0 / 18px 18px,
+    linear-gradient(transparent 94%, #799db429 94%) 0 0 / 18px 18px,
+    linear-gradient(90deg,#ded5bd, #fffdf2 7%, #fffdf2 98%, #f4eed9);
+}
+.folio.turn-left { background-position: 0 0, 0 0, 100% 0; background-size: 18px 18px, 18px 18px, 110% 100% }
+.folio-geometry { --marker: #b9dfa5 }
+.folio-algebra { --marker: #f8d88e }
+.folio-physics { --marker: #b8d9ec }
+.folio small { font: 600 clamp(11px,3.7cqw,19px) system-ui; letter-spacing: .12em; text-transform: uppercase }
+.folio strong, .folio em { font: italic min(8cqw,5.2svh) Georgia,serif }
+.folio strong { background: linear-gradient(177deg,transparent 52%,var(--marker) 53% 87%,transparent 88%) }
+.folio > svg, .folio > .diagram { width: 78%; height: 42%; transform: rotate(-4deg) }
+.folio svg { stroke-width: 2; stroke-linejoin: round }
+.folio div svg { width: 100%; height: 100% }
+.folio div { font: italic min(5.8cqw,4svh)/1.6 Georgia,serif }
+.folio-math em { order: -1; font-size: min(10cqw,6svh) }
+.folio-math small:first-child { order: -2 }

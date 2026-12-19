@@ -23,3 +23,5 @@ See [the roadmap](docs/PROJECT_PLAN.md) and [credits](docs/CREDITS.md).
 
 ## Page turns
 The cover swings around the spine. Adjacent spreads turn a single leaf. Longer jumps fan up to six sheets in one overlapping motion (five for 01 → 05). The animation uses inert copies of the pages, without changing lesson state. Changing orientation or enabling reduced motion during a turn immediately reveals the destination.
+
+For a five-sheet check, open Contents, select Cross-Sections (05), then use the Contents bookmark. The intermediate sheets carry static subject drawings and sample formulas. They do not start or save lessons. The navigation test compares both directions at five matching points in portrait, landscape and desktop layouts.

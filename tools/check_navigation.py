@@ -139,11 +139,58 @@ def keyboard(page):
     assert page.locator('#index').is_visible()
 
 
+def check_turns(browser, html, width, height):
+    """Compare both directions at matching instants, including the edge-on frame."""
+    page = browser.new_page(viewport={'width': width, 'height': height}, offline=True)
+    page.set_content(html)
+    page.evaluate('document.fonts.ready')
+    page.evaluate("document.querySelector('.next').click()")
+    page.locator('.turn-layer').wait_for(state='detached')
+
+    def frames(selector, backwards):
+        duration = page.evaluate("""selector => {
+            document.querySelector(selector).click();
+            window.effects = document.getAnimations();
+            effects.forEach(effect => effect.pause());
+            return Math.max(...effects.map(effect => effect.effect.getComputedTiming().endTime));
+        }""", selector)
+        faces = page.locator('.turn-sheet .turn-face')
+        assert faces.count() == (5 if width < 560 else 10)
+        assert faces.evaluate_all("""nodes => nodes.every(node =>
+            node.textContent.trim() && node.querySelector('svg'))""")
+        assert page.locator('.turn-sheet .folio small:first-child').all_text_contents() == (
+            ['Geometry   /   02', 'Geometry   /   03', 'Geometry   /   04'] if width < 560
+            else [f'Geometry   /   {i:02}' for i in (2, 2, 3, 3, 4, 4)]
+        )
+        samples = []
+        for fraction in (.12, .35, .5, .68, .89):
+            t = round(duration * fraction)
+            page.evaluate('t => effects.forEach(a => a.currentTime = t)', duration - t if backwards else t)
+            samples.append(faces.evaluate_all("""nodes => nodes.map(node => {
+                const style = getComputedStyle(node);
+                const rect = node.getBoundingClientRect();
+                return [style.zIndex, Math.round(rect.x), Math.round(rect.width)];
+            })"""))
+        page.evaluate('effects.forEach(a => a.finish())')
+        page.locator('.turn-layer').wait_for(state='detached')
+        return samples
+
+    forward = frames('[data-page="5"]', False)
+    assert page.locator('#lesson-title').inner_text().startswith('05')
+    backward = frames('#contents', True)
+    assert forward == backward
+    assert page.locator('#index').is_visible()
+    page.close()
+    print('PASS two-way stack', width, flush=True)
+
+
 with TemporaryDirectory() as tmp, sync_playwright() as playwright:
     export = Path(tmp) / 'Living-Notebook.html'
     run([executable, 'tools/standalone.py', str(export)], check=True)
     browser = playwright.chromium.launch(executable_path=which('chromium'))
     errors = []
+    for size in [(414, 896), (896, 414), (1080, 760)]:
+        check_turns(browser, export.read_text(), *size)
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory='.'))
     Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}/'

@@ -138,22 +138,37 @@
     return node;
   }
 
-  // Build the low-to-high movement once. Reverse the whole timeline for Back.
+  // Each entry is one spread. Its right side is the front of the next leaf,
+  // its left side is the back of the preceding leaf. Never invent a page number.
+  function route(low, high, first, last) {
+    const spreads = [low];
+    const steps = Math.min(6, last - first);
+    if (first === 1 && steps > 1 && steps < 6) {
+      spreads.push({ group: en.groups.find(g => g.id === pages[first + 1].subject) });
+    }
+    for (let i = 1; i < steps; i++) {
+      const n = first + Math.round((last - first) * i / steps);
+      spreads.push({ n, group: en.groups.find(g => g.id === pages[n].subject) });
+    }
+    spreads.push(high);
+    return spreads;
+  }
+
   function turn(before, after, from, to) {
     const reverse = from > to;
     const [low, high] = reverse ? [after, before] : [before, after];
     const cover = Math.min(from, to) === 0;
+    const spreads = route(low, high, Math.min(from, to), Math.max(from, to));
     const single = narrow.matches;
     const { width, height, x, y } = high.rect;
     const leafWidth = single ? width : width / 2;
     const hinge = width - leafWidth;
-    const distance = Math.abs(to - from);
-    const count = distance === 1 ? 1 : Math.min(distance + 1, 6);
-    const duration = cover ? 900 : count === 1 ? 530 : 610;
-    const stagger = 84;
+    const count = spreads.length - 1;
+    const duration = cover ? 880 : count === 1 ? 540 : 590;
+    const stagger = 124;
     const total = duration + (count - 1) * stagger;
     const direction = reverse ? 'reverse' : 'normal';
-    const ease = 'cubic-bezier(.35,.04,.24,1)';
+    const ease = 'cubic-bezier(.37,0,.63,1)';
 
     layer = part(document.body, 'turn-layer');
     layer.inert = true;
@@ -170,63 +185,74 @@
       { transform: `translate(${x}px,${y}px) scale(1,1)` }
     ], { duration: total, direction, easing: ease, fill: 'both' });
 
-    function face(parent, view, left, back = false) {
-      const node = part(parent, 'turn-face' + (left ? ' turn-left' : '') + (back ? ' turn-back' : ''));
-      node.style.width = leafWidth + 'px';
-      if (view) {
+    // Keep the green rims stationary even while the first and last sheets move.
+    const edge = getComputedStyle(book);
+    const inset = cover ? 0 : parseFloat(edge.paddingLeft);
+    const top = cover ? 0 : parseFloat(edge.paddingTop);
+    const bottom = cover ? 0 : parseFloat(edge.paddingBottom);
+
+    function face(parent, view, left) {
+      const node = part(parent, 'turn-face' + (left ? ' turn-left' : ''));
+      const moving = parent !== stage;
+      const trim = moving ? inset : 0;
+      const startX = left || single ? trim : 0;
+      node.style.width = (leafWidth - trim - (single ? trim : 0)) + 'px';
+      node.style.left = ((left ? 0 : hinge) + startX) + 'px';
+      if (moving) {
+        node.style.top = top + 'px';
+        node.style.bottom = bottom + 'px';
+      }
+      if (view.copy) {
         const copy = view.copy.cloneNode(true);
         const full = single || (cover && view === low);
-        const offset = left || full ? 0 : -hinge;
+        const offset = left || full ? -startX : -hinge;
         Object.assign(copy.style, {
           margin: '0', width: view.rect.width + 'px', height: view.rect.height + 'px',
-          transform: `translateX(${offset}px) scale(${(full ? leafWidth : width) / view.rect.width},${height / view.rect.height})`
+          transform: `translate(${offset}px,${moving ? -top : 0}px) scale(${(full ? leafWidth : width) / view.rect.width},${height / view.rect.height})`
         });
         node.append(copy);
       } else {
-        node.classList.add('turn-blank');
+        folios.draw(node, view.n, view.group, left, single, pages[view.n]?.title);
       }
       return node;
     }
 
+    // Stationary halves under the lifted stack.
     if (!single && !cover) face(stage, low, true);
-    const base = face(stage, high, false);
-    base.style.left = hinge + 'px';
-    const shadow = part(base, 'turn-shade');
-    shadow.animate([{ opacity: .95 }, { opacity: 0 }], { duration: total, direction, fill: 'both' });
+    face(stage, high, false);
+    const depth = Math.max(2800, leafWidth * 11);
+    function rotate(node, back, timing) {
+      const pose = (angle, lift) => {
+        const yaw = (back ? 180 : 0) - angle;
+        const bend = cover ? 0 : (back ? 1 : -1) * lift;
+        return `perspective(${depth}px) rotateY(${yaw}deg) skewY(${bend}deg)`;
+      };
+      const end = single ? 92 : 180;
+      node.animate([
+        { transform: pose(0, 0) },
+        { transform: pose(end / 2, 1.15) },
+        { transform: pose(end, 0) }
+      ], { ...timing, easing: ease });
+      part(node, 'turn-shade').animate([
+        { opacity: 0 }, { opacity: .92, offset: single ? .85 : .5 }, { opacity: 0 }
+      ], timing);
+    }
 
     for (let i = 0; i < count; i++) {
       const sheet = part(stage, 'turn-sheet');
-      sheet.style.left = hinge + 'px';
-      const frontFace = face(sheet, i === 0 ? low : null, false);
-      const faces = [frontFace];
-      if (i > 0) {
-        const n = Math.min(from, to) + Math.round(distance * i / (count - 1));
-        frontFace.textContent = number(n) + ' · ' + pages[n].title;
-      }
-      if (!single) faces.push(face(sheet, i === count - 1 ? high : null, true, true));
-
       const timing = {
         duration, fill: 'both', direction,
         delay: (reverse ? count - i - 1 : i) * stagger
       };
-      // Fan the fore-edges out, keeping the bound edge fixed on the spine.
-      const depth = Math.max(1700, leafWidth * 6);
-      const pose = (angle, bend) =>
-        `perspective(${depth}px) rotateY(${-angle}deg) skewY(${bend}deg)`;
-      sheet.animate([
-        { transform: pose(0, 0) },
-        { transform: pose(single ? 46 : 76, cover ? 0 : -2.4), offset: .45 },
-        { transform: pose(single ? 105 : 180, 0) }
-      ], { ...timing, easing: ease });
-      // The first leaf starts on top, the last leaf finishes on top.
-      if (!single) sheet.animate([
-        { zIndex: count - i }, { zIndex: count - i, offset: .31 },
-        { zIndex: i + 1, offset: .311 }, { zIndex: i + 1 }
-      ], timing);
-      for (const side of faces) {
-        part(side, 'turn-shade').animate([
-          { opacity: 0 }, { opacity: .88, offset: single ? .58 : .32 }, { opacity: 0 }
-        ], timing);
+      // Opposite stacking orders on the two sides of the hinge. Backface
+      // culling swaps sides at 90 degrees, without timed z-index jumps.
+      const right = face(sheet, spreads[i], false);
+      right.style.zIndex = count - i;
+      rotate(right, false, timing);
+      if (!single) {
+        const left = face(sheet, spreads[i + 1], true);
+        left.style.zIndex = i + 1;
+        rotate(left, true, timing);
       }
     }
     document.body.classList.add('turning');
