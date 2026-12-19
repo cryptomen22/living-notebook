@@ -1,0 +1,170 @@
+"""Stage 2 regression checks. Run from repo root with Python Playwright and Chromium."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from shutil import which
+from subprocess import run
+from sys import executable
+from tempfile import TemporaryDirectory
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_error(self, *args):
+        print('HTTP error', self.path)
+
+    def log_message(self, *args):
+        pass
+
+
+def check(page, width, height):
+    page.set_default_timeout(3000)
+    find = page.locator
+    narrow = width < 560
+    touch = width < 1000
+
+    def activate(selector, edge=None):
+        button = find(selector)
+        button.scroll_into_view_if_needed()
+        box = button.bounding_box()
+        # The approved compact cover uses 36 px rows at 568×320.
+        minimum = 36 if button.evaluate('el => !!el.closest("#front")') else 42
+        assert box and box['width'] >= 44 and box['height'] >= minimum, (selector, box)
+        x = box['width'] / 2 if edge is None else edge * box['width']
+        pos = {'x': x, 'y': box['height'] / 2}
+        if touch:
+            button.tap(position=pos)
+        else:
+            button.click(position=pos)
+
+    def verify(number):
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        if number == 0:
+            assert find('#front').is_visible()
+            return
+        if number == 1:
+            assert find('#index').is_visible()
+            assert find('[data-page]').count() == 11
+            assert find('#previous').inner_text() == 'Cover'
+            if (width, height) in [(414, 896), (896, 414)]:
+                assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
+            return
+        assert find('#lesson-title').inner_text().startswith(f'{number:02} · ')
+        assert find('.status').is_visible()
+        assert find('#forward').is_disabled() == (number == 12)
+        assert find('#tabs').is_visible() == narrow
+        assert find('#model').is_visible()
+        assert find('#calculator').is_visible() != narrow
+        if not narrow:
+            assert find('#model').bounding_box()['x'] < find('#calculator').bounding_box()['x']
+
+    verify(0)
+    activate('[data-label="lesson"]')
+    assert find('dialog').is_visible()
+    activate('dialog button')
+    assert find('[data-label="resume"]').is_disabled()
+    activate('.next')
+    verify(1)
+    activate('[data-page="8"]', .95)
+    verify(8)
+    assert 'Functions & Graphs' in find('#lesson-title').inner_text()
+    if narrow:
+        # Test-only input models future lesson state across tabs and rotation.
+        page.evaluate("""() => {
+            const input = document.createElement('input');
+            input.value = '4';
+            document.querySelector('#model').append(input);
+        }""")
+        activate('#calculate')
+        assert not find('#model').is_visible() and find('#calculator').is_visible()
+        page.set_viewport_size({'width': height, 'height': width})
+        find("#model").wait_for(state="visible")
+        assert find('#model').is_visible() and find('#calculator').is_visible()
+        page.set_viewport_size({'width': width, 'height': height})
+        find("#model").wait_for(state="hidden")
+        assert find('#calculator').is_visible()
+        activate('#explore')
+        assert find('#model input').input_value() == '4'
+        find('#model input').evaluate('input => input.remove()')
+    for selector, number in [('#forward', 9), ('#previous', 8), ('#contents', 1), ('#previous', 0)]:
+        activate(selector)
+        verify(number)
+
+    activate('.next')
+    for number in range(2, 13):
+        activate(f'[data-page="{number}"]', .05)
+        verify(number)
+        activate('#contents')
+    for number in range(2, 13):
+        activate('#forward')
+        verify(number)
+    activate('#previous')
+    verify(11)
+    assert page.evaluate('document.getAnimations().length') == 0
+
+
+def keyboard(page):
+    press = page.keyboard.press
+
+    def focus(selector):
+        assert page.locator(selector).evaluate("""el => el === document.activeElement &&
+            el.matches(':focus-visible') && getComputedStyle(el).outlineStyle === 'solid'"""), selector
+
+    for _ in range(6):
+        press('Tab')
+    focus('.next')
+    press('Enter')
+    for _ in range(7):
+        press('Tab')
+    focus('[data-page="8"]')
+    press('Space')
+    press('Tab')
+    focus('#contents')
+    press('Tab')
+    focus('#explore')
+    press('ArrowRight')
+    focus('#calculate')
+    press('ArrowLeft')
+    focus('#explore')
+    press('Tab')
+    focus('#previous')
+    press('Tab')
+    focus('#forward')
+    press('Enter')
+    assert page.locator('#lesson-title').inner_text() == '09 · Systems of Equations'
+    press('Tab')
+    press('Enter')
+    assert page.locator('#index').is_visible()
+
+
+with TemporaryDirectory() as tmp, sync_playwright() as playwright:
+    export = Path(tmp) / 'Living-Notebook.html'
+    run([executable, 'tools/standalone.py', str(export)], check=True)
+    browser = playwright.chromium.launch(executable_path=which('chromium'))
+    errors = []
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Handler, directory='.'))
+    Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}/'
+    for w, h in [(414, 896), (896, 414), (320, 568), (568, 320), (768, 1024), (1440, 900)]:
+        offline = w in (414, 896, 568)
+        page = browser.new_page(viewport={'width': w, 'height': h}, has_touch=w < 1000,
+                                is_mobile=w < 1000, offline=offline, reduced_motion='reduce')
+        page.on('pageerror', lambda e: errors.append(e))
+        page.on('console', lambda msg: errors.append(msg.text) if msg.type == 'error' else None)
+        page.on('request', lambda req: errors.append(req.url) if not req.url.startswith(url) else None)
+        if offline:
+            page.set_content(export.read_text())
+        else:
+            page.goto(url)
+        check(page, w, h)
+        page.close()
+        print('PASS', w, h, flush=True)
+    page = browser.new_page(viewport={'width': 414, 'height': 896})
+    page.goto(url)
+    keyboard(page)
+    print('PASS keyboard')
+    server.shutdown()
+    browser.close()
+    assert not errors, errors

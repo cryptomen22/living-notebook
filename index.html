@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='1' width='26' height='30' rx='4' fill='%239bd267'/%3E%3Cpath stroke='%23235035' stroke-width='2' d='M8 2v28M12 11h13M12 16h13M12 21h13'/%3E%3C/svg%3E">
   <title></title>
   <link rel="stylesheet" href="cover.css">
+  <link rel="stylesheet" href="book.css">
   <script defer src="en.js"></script>
   <script defer src="cover.js"></script>
+  <script defer src="book.js"></script>
 </head>
 <body>
-  <main>
+  <main id="front">
     <div class="cover">
       <svg class="stamp" viewBox="0 0 180 106" aria-hidden="true">
         <path d="M2 5L178 5 M2 29L53 29 M129 29L178 29 M2 54H44 M136 54H178 M2 78H52 M128 78H178 M2 102L178 102"/>
@@ -34,6 +37,78 @@
           <path d="M3 34 Q41 13 92 15 M76 3L94 15Q86 18 75 29"/>
         </svg>
       </button>
+    </div>
+  </main>
+  <main id="book" hidden>
+    <div class="paper">
+      <section id="index">
+        <div class="leaf">
+          <h2 id="index-title" tabindex="-1"><span>01 · </span><em></em></h2>
+          <div id="geometry"></div>
+          <svg class="sketch" viewBox="0 0 280 140" aria-hidden="true">
+            <g stroke-width="1.7" stroke-linejoin="round">
+              <path d="M24 104 L24 34 L94 104 Z" fill="#ebc96a42"/>
+              <path d="M24 94 H34 V104 M80 104 Q79 97 84 94 M16 104 H102 M24 112 V27"/>
+              <path d="M95 45 L145 20 L191 43 L141 68 Z" fill="#a2ce9566"/>
+              <path d="M95 45 L141 68 L141 122 L95 98 Z" fill="#a2ce952e"/>
+              <path d="M141 68 L191 43 V97 L141 122 Z" fill="#a2ce9599"/>
+              <path d="M95 98 L145 73 L191 97 M145 73 V20" stroke-dasharray="4 4"/>
+              <circle cx="231" cy="73" r="32" fill="#92c5ea42"/>
+              <ellipse cx="231" cy="73" rx="32" ry="10" stroke-dasharray="4 3"/>
+              <path d="M199 73 C199 86 263 87 263 73 M231 73 L250 47 M231 34 V112" stroke-dasharray="63 4 3 4"/>
+              <path d="M7 107 Q108 104 271 106" opacity=".45" stroke-width=".8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="leaf">
+          <div id="algebra"></div>
+          <div id="physics"></div>
+        </div>
+      </section>
+      <section id="lesson" hidden>
+        <div class="heading">
+          <h2 id="lesson-title" tabindex="-1"></h2>
+          <button id="contents"></button>
+        </div>
+        <div id="tabs" role="tablist">
+          <button role="tab" id="explore" aria-controls="model"></button>
+          <button role="tab" id="calculate" aria-controls="calculator"></button>
+        </div>
+        <div class="panels">
+          <section id="model" class="leaf" aria-labelledby="explore">
+            <svg data-subject="algebra" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M10 91 H111 L104 85 M111 91 L104 97 M27 108 V9 L21 16 M27 9 L33 16"/>
+              <path d="M11 28 Q54 158 102 13" stroke="#327095" stroke-width="3"/>
+              <path d="M55 86 V96 M83 86 V96 M22 64 H32 M22 37 H32"/>
+            </svg>
+            <svg data-subject="physics" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M30 15 H89 M37 15 L44 6 M50 15 L57 6 M63 15 L70 6 M76 15 L83 6 M59 15 L97 83"/>
+              <path d="M59 15 V93 M15 79 Q59 110 104 79 M59 44 Q68 44 74 40" stroke-dasharray="4 4"/>
+              <circle cx="97" cy="83" r="12" fill="#f5d77f"/>
+            </svg>
+            <svg data-subject="geometry" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M10 93 L13 36 L63 20 L108 41 L105 98 Z" fill="#8dc57f44"/>
+              <path d="M13 36 L63 20 L108 41 L57 60 Z M57 60 L55 112 L105 96 L108 41 M55 112 L10 93 L13 36"/>
+              <path d="M10 93 L60 76 L63 20 M60 76 L105 96" stroke-dasharray="5 5"/>
+            </svg>
+            <h3></h3>
+          </section>
+          <section id="calculator" class="leaf" aria-labelledby="calculate">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <g transform="rotate(8 60 60)">
+                <rect x="26" y="13" width="70" height="94" rx="7" fill="#96c8de44"/>
+                <path d="M36 24 H86 V44 H36 Z M36 59 H46 M41 54 V64 M56 59 H66 M76 55 L84 63 M84 55 L76 63 M36 79 H46 M41 74 v.2 M41 84 v.2 M56 77 H84 M56 83 H84"/>
+              </g>
+            </svg>
+            <h3></h3>
+          </section>
+        </div>
+        <p class="status"></p>
+      </section>
+      <footer>
+        <button id="previous"><svg viewBox="0 0 42 18" aria-hidden="true"><path d="M40 11 Q18 8 3 10 M12 2 L2 10 L13 16"/></svg><span></span></button>
+        <button id="forward"><span></span><svg viewBox="0 0 42 18" aria-hidden="true"><path d="M2 11 Q23 8 39 10 M30 2 L40 10 L29 16"/></svg></button>
+      </footer>
     </div>
   </main>
   <dialog aria-labelledby="choice" aria-describedby="message">

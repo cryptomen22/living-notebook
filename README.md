@@ -1,5 +1,5 @@
 # Living Notebook
-Cosmo Hacks 2026 • Middle & High School • Stage 1 — cover only
+Cosmo Hacks 2026 · Middle & High School · Stage 2
 
 Open index.html with its adjacent files in a modern browser. All assets are local.
 Alternatively, from the repository root run
@@ -7,8 +7,16 @@ Alternatively, from the repository root run
     python3 -m http.server 3000 --bind 127.0.0.1
 
 Visit http://127.0.0.1:3000/. No build, API keys or downloads required.
-For a portable single-file copy run `python3 tools/standalone.py ../Living-Notebook.html`.
+For a portable single-file copy run
 
-Try a Lesson and the other enabled controls show a preview notice. Continue is disabled because there is no saved work. Tab moves between controls, Enter opens the notice and Escape closes it.
+    python3 tools/standalone.py ../Living-Notebook.html
+
+## Try the navigation
+Choose Next Page on the cover, then Functions & Graphs (08). Next Page opens 09, Previous Page returns to 08. Choose Contents and then Cover. On narrow screens switch between Explore and Calculate. Keyboard users can use Tab, Enter, Space and the arrow keys within the tab list. The page transition respects reduced motion.
+
+All 11 lesson spreads are marked Coming soon. They show the two work areas only. Try a Lesson is reserved for the first working lesson in stage 3. Continue is disabled until there is saved work.
+
+## Developer checks
+With Python Playwright and Chromium installed, run `python3 tools/check_navigation.py` from the repository root. The script uses a temporary export and a loopback server. It checks touch emulation, layout, navigation, tab state and keyboard focus. This is not a physical-device or Safari test.
 
 See [the roadmap](docs/PROJECT_PLAN.md) and [credits](docs/CREDITS.md).
