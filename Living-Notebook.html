@@ -400,6 +400,195 @@ body.turning > main { opacity: 0; pointer-events: none }
 .folio div { font: italic min(5.8cqw,4svh)/1.6 Georgia,serif }
 .folio-math em { order: -1; font-size: min(10cqw,6svh) }
 .folio-math small:first-child { order: -2 }
+
+/* Spread 03 only. These classes also apply to inert copies during a page turn. */
+.cube-open .panels > .leaf > svg, .cube-open .panels > .leaf > h3 { display: none !important }
+.cube-open .panels > .leaf { grid-template-columns: minmax(0,1fr) }
+.cube-open .panels svg { transform: none }
+.cube-open .panels { padding-block: var(--gap) }
+.cube-view, .cube-calc {
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.cube-open .panels .cube-view {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+}
+.cube-view h3 {
+  font: clamp(42px,4.8vw,66px)/1.25 Ink;
+  padding-inline: .18em;
+  background: linear-gradient(177deg,transparent 49%,#bde89091 50% 73%,transparent 74%);
+}
+.cube-scene {
+  width: min(100%, 52svh, 510px);
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cube-scene.can-rotate { touch-action: none; cursor: grab }
+.cube-scene.can-rotate:active { cursor: grabbing }
+.cube-scene:focus-visible, .cube-calc input:focus-visible, .edge-range:focus-visible {
+  outline: 3px solid #285881;
+  outline-offset: 3px;
+}
+.cube-scene .cube-drawing {
+  width: 100%;
+  height: 100%;
+  stroke: #1d493d;
+  stroke-width: 3;
+  pointer-events: none;
+}
+.cube-drawing text {
+  font: italic 35px Georgia, serif;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #173f33;
+  stroke: none;
+}
+.cube-view.unset .cube-drawing { opacity: .28; filter: grayscale(1) }
+.cube-view.unset .cube-scene { touch-action: auto; cursor: default }
+.cube-caption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #416450;
+  font-style: italic;
+  font-size: .9em;
+}
+.cube-caption svg { width: 1.75em }
+.cube-scene:not(.can-rotate) + .cube-caption svg { display: none }
+.mobile-edge { display: none }
+.cube-calc {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: clamp(22px,4.5svh,58px);
+}
+.edge-line, .edge-field, .edge-tools, .result-heading, .reset-cube {
+  display: flex;
+  align-items: center;
+  gap: .48em;
+}
+.edge-line { justify-content: space-between }
+.edge-line label { font-size: 1.08em }
+.cube-calc button.reset-cube {
+  color: var(--accent);
+  font-size: .82em !important;
+  padding-inline: .25em;
+  gap: .26em;
+}
+.reset-cube svg { width: 1.14em }
+.edge-tools { gap: 1em; margin-top: .62em }
+.edge-field { flex: none; white-space: nowrap }
+.edge-field input {
+  font: inherit;
+  font-size: 1.2em;
+  border: 1px solid #738d74;
+  border-bottom: 2px solid #286140;
+  border-radius: 5px;
+  background: #fffef8eb;
+  color: var(--ink);
+  width: 3.75em;
+  padding: 6px;
+  min-height: 44px;
+  text-align: center;
+}
+.edge-field input[aria-invalid=true] { border-color: #9b3926 }
+.edge-error, .unset .edge-reading { color: #98381e; font-size: .88em }
+.edge-error:not(:empty) { margin-top: 6px }
+.edge-range {
+  --progress: 19.2%;
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  background: linear-gradient(to right, #306e4d var(--progress), #b7c8b2 var(--progress)) center / 100% 5px no-repeat;
+}
+.edge-range::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  background: #285f41;
+  border: 3px solid #fffbea;
+  box-shadow: 0 0 0 1px #285f41;
+  border-radius: 50%;
+}
+.edge-range::-moz-range-thumb {
+  width: 18px; height: 18px;
+  background: #285f41;
+  border: 3px solid #fffbea;
+  box-shadow: 0 0 0 1px #285f41;
+  border-radius: 50%;
+}
+.edge-range.unset { opacity: .45 }
+.cube-results { display: grid; grid-template-columns: minmax(0,1fr); gap: inherit }
+.result { border-top: 1px solid #779b89ad; padding-top: clamp(16px,3svh,34px) }
+.result-heading svg { width: 1.3em }
+.result-heading h3 { font-size: 1.14em }
+.result-heading i { margin-left: auto; color: #476955; white-space: nowrap }
+.equation {
+  font-size: 1.14em;
+  margin-top: .85em;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.equation output {
+  font-weight: bold;
+  font-size: 1.24em;
+  padding-inline: .1em;
+  background: linear-gradient(178deg,transparent 51%,var(--highlight) 52% 91%,transparent 93%);
+}
+.area { --highlight: #c7ee9dba }
+.volume { --highlight: #afd9f5b3 }
+
+@media (max-width: 559px) {
+  .cube-open .heading { min-height: 74px }
+  .cube-view h3 { font-size: 44px }
+  .cube-scene { width: min(100%, 43svh) }
+  .mobile-edge { display: grid; width: 86%; gap: 8px; text-align: center; margin-top: 3svh }
+  .edge-reading { font-size: 1.24em; font-style: italic; overflow-wrap: anywhere }
+  .cube-calc { gap: clamp(22px,5svh,50px) }
+  .result { padding-top: clamp(18px,4svh,40px) }
+}
+@media (min-width: 560px) and (max-height: 580px) {
+  .cube-open .panels { padding-block: 4px }
+  .cube-view h3 { font-size: 30px }
+  .cube-scene { width: min(100%, 48svh) }
+  .cube-calc { gap: clamp(6px,2.1svh,12px); font-size: 17px }
+  .edge-tools, .equation { margin-top: 0 }
+  .result { padding-top: 1.6svh }
+  .equation { line-height: 1.3; font-size: 1.05em }
+  .result-heading h3 { font-size: 1.05em }
+  .edge-field input { font-size: 18px }
+}
+@media (max-width: 355px), (min-width: 560px) and (max-width: 699px) {
+  .cube-calc { font-size: 16px }
+  .edge-tools { gap: .65em }
+  .edge-field input { width: 3.25em }
+  .result-heading h3 { font-size: 1.04em }
+  .equation { font-size: 1.05em }
+}
+@media (max-width: 559px) and (max-height: 680px) {
+  .cube-open .heading { min-height: 46px }
+  .cube-open :is(#tabs,[data-copy="tabs"]) { margin-block: 5px }
+  .cube-open .panels { padding-block: 2px }
+  .cube-open .cube-view h3 { font-size: 32px }
+  .cube-scene { width: min(100%, 37svh) }
+  .mobile-edge { margin-top: 8px; gap: 0 }
+  .cube-calc { gap: 16px }
+  .result { padding-top: 12px }
+  .equation { margin-top: .5em }
+}
+@media (min-width: 560px) and (max-height: 345px) {
+  .cube-open .panels { padding-block: 0 }
+  .cube-open .cube-view h3 { font-size: 24px }
+  .cube-scene { width: min(100%, 45svh) }
+}
 </style>
 </head>
 <body>
@@ -467,6 +656,28 @@ body.turning > main { opacity: 0; pointer-events: none }
         </div>
         <div class="panels">
           <section id="model" class="leaf" aria-labelledby="explore">
+            <div class="cube-view" hidden>
+              <h3 data-label="cube"></h3>
+              <div class="cube-scene">
+                <svg class="cube-drawing" viewBox="-210 -210 420 420" role="img">
+                  <g class="projection"></g>
+                  <g class="cube-fallback">
+                    <path d="M-116 -52 -12 -107 116 -63 12 -8Z" fill="#d6eeb0"/>
+                    <path d="M-116 -52 12 -8 12 119 -116 75Z" fill="#a3d9ac"/>
+                    <path d="M12 -8 116 -63 116 64 12 119Z" fill="#66b094"/>
+                    <path d="M-116 75 -12 20 116 64 M-12 20V-107" stroke-dasharray="6 6"/>
+                    <text x="-68" y="136">a</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="cube-caption">
+                <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M9 6C-4 9 1 19 18 19S39 9 27 6M14 14l5 5-5 4"/></svg>
+                <span></span>
+              </div>
+              <div class="mobile-edge">
+                <div class="edge-reading"></div>
+              </div>
+            </div>
             <svg data-subject="algebra" viewBox="0 0 120 120" aria-hidden="true">
               <path d="M10 91 H111 L104 85 M111 91 L104 97 M27 108 V9 L21 16 M27 9 L33 16"/>
               <path d="M11 28 Q54 158 102 13" stroke="#327095" stroke-width="3"/>
@@ -485,6 +696,43 @@ body.turning > main { opacity: 0; pointer-events: none }
             <h3></h3>
           </section>
           <section id="calculator" class="leaf" aria-labelledby="calculate">
+            <div class="cube-calc" hidden>
+              <div class="edge-controls">
+                <div class="edge-line">
+                  <label for="edge" data-label="edge"></label>
+                  <button type="button" class="reset-cube">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>
+                    <span data-label="reset"></span>
+                  </button>
+                </div>
+                <div class="edge-tools">
+                  <div class="edge-field">
+                    <i aria-hidden="true">a =</i>
+                    <input id="edge" type="text" value="2" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="edge-error">
+                  </div>
+                  <input class="edge-range" type="range" min="0.1" max="10" step="any" value="2">
+                </div>
+                <div id="edge-error" class="edge-error" role="alert"></div>
+              </div>
+              <div class="cube-results" aria-live="polite" aria-atomic="true">
+                <div class="result area">
+                  <div class="result-heading">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 4H28V28H4Z" fill="#b6e294"/><path d="M4 18 18 4M4 26 26 4M10 28 28 10M18 28 28 18" opacity=".55"/></svg>
+                    <h3 data-label="surface"></h3>
+                    <i>S = 6a²</i>
+                  </div>
+                  <div class="equation"><span></span> <output for="edge"></output></div>
+                </div>
+                <div class="result volume">
+                  <div class="result-heading">
+                    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8 16 2 29 8 16 15Z" fill="#cae4fc"/><path d="M3 8 16 15V30L3 23Z" fill="#a6d9ee"/><path d="M16 15 29 8V23L16 30Z" fill="#7dbad2"/></svg>
+                    <h3 data-label="volume"></h3>
+                    <i>V = a³</i>
+                  </div>
+                  <div class="equation"><span></span> <output for="edge"></output></div>
+                </div>
+              </div>
+            </div>
             <svg viewBox="0 0 120 120" aria-hidden="true">
               <g transform="rotate(8 60 60)">
                 <rect x="26" y="13" width="70" height="94" rx="7" fill="#96c8de44"/>
@@ -519,7 +767,16 @@ body.turning > main { opacity: 0; pointer-events: none }
   next: 'Next Page',
   empty: 'No saved lesson yet.',
   pending: 'Coming soon',
-  lessonPending: 'Coming soon. Open Next Page to browse the contents.',
+  cube: 'Cube',
+  edge: 'Edge length (cm)',
+  surface: 'Surface area',
+  volume: 'Volume',
+  reset: 'Reset',
+  rotate: 'Drag to rotate',
+  cubeLabel: '3D cube. Drag or use the arrow keys to rotate.',
+  diagram: 'Cube diagram · Rotation unavailable',
+  invalidEdge: 'Enter a length greater than 0.',
+  tooLong: 'Use up to 48 digits.',
   contents: 'Contents',
   cover: 'Cover',
   previous: 'Previous Page',
@@ -565,11 +822,10 @@ for (const element of document.querySelectorAll('[data-label]')) {
   if (element.disabled) {
     element.title = en.empty;
     element.setAttribute('aria-label', en[key] + '. ' + en.empty);
-  } else if (key !== 'next' && element.matches('button') && !notice.contains(element)) {
+  } else if (key !== 'next' && key !== 'lesson' && element.matches('button') && !notice.contains(element)) {
     element.setAttribute('aria-haspopup', 'dialog');
     element.addEventListener('click', () => {
       choice.textContent = en[key];
-      document.querySelector('#message').textContent = key === 'lesson' ? en.lessonPending : en.pending;
       notice.showModal();
     });
   }
@@ -637,10 +893,245 @@ const folios = (() => {
     drawing.className = 'diagram';
     drawing.innerHTML = '<svg viewBox="0 0 200 160">' + drawings[n] + '</svg>';
     slot('em', formula);
-    slot('small', en.pending);
+    slot('small', n === 3 ? en.cube : en.pending);
     if (!left && !single) node.classList.add('folio-math');
   }
   return { draw };
+})();
+</script>
+<script>// The two halves of spread 03 share one edge and one orientation.
+const cube = (() => {
+  const find = selector => document.querySelector(selector);
+  const view = find('.cube-view');
+  const calc = find('.cube-calc');
+  const field = find('#edge');
+  const error = find('#edge-error');
+  const slider = find('.edge-range');
+  const reading = find('.edge-reading');
+  const scene = find('.cube-scene');
+  const drawing = find('.cube-drawing');
+  const caption = find('.cube-caption span');
+  const fallback = find('.cube-fallback');
+  const state = { edge: 2, axes: null };
+  let drag = null;
+  let interactive = false;
+  slider.setAttribute('aria-label', en.edge);
+
+  // Store decimal places separately so values like 0.1 are exact in the results.
+  function decimal(integer, places) {
+    if (!places) return String(integer);
+    const digits = String(integer).padStart(places + 1, '0');
+    return (digits.slice(0, -places) + '.' + digits.slice(-places)).replace(/0+$/, '').replace(/\.$/, '');
+  }
+
+  function result(selector, expression, value) {
+    const row = find(selector);
+    row.querySelector('span').textContent = expression;
+    row.querySelector('output').textContent = value;
+  }
+
+  function update(raw, fromSlider = false) {
+    const text = raw.trim().replace(',', '.');
+    const valid = /^\+?(?:\d+\.?\d*|\.\d+)$/.test(text) && Number(text) > 0;
+    const digits = text.replace(/[+.]/g, '');
+    const message = !valid ? en.invalidEdge : digits.length > 48 ? en.tooLong : '';
+    state.edge = message ? null : Number(text);
+    error.textContent = message;
+    field.setAttribute('aria-invalid', String(!!message));
+    slider.classList.toggle('unset', !!message);
+    reading.textContent = message;
+    view.classList.toggle('unset', !!message);
+    if (message) {
+      result('.area .equation', '', '—');
+      result('.volume .equation', '', '—');
+      slider.setAttribute('aria-valuetext', message);
+      return;
+    }
+
+    const n = BigInt(digits);
+    const places = text.split('.')[1]?.length || 0;
+    const a = decimal(n, places);
+    result('.area .equation', '6 × ' + a + '² =', decimal(6n * n * n, 2 * places) + ' cm²');
+    result('.volume .equation', a + '³ =', decimal(n * n * n, 3 * places) + ' cm³');
+    slider.setAttribute('aria-valuetext', a + ' cm');
+    reading.textContent = 'a = ' + a + ' cm';
+    // Expand for values outside the quick range, but never move its endpoints mid-drag.
+    if (!fromSlider) {
+      slider.min = Math.min(.1, state.edge);
+      slider.max = Math.max(10, state.edge);
+    }
+    slider.value = state.edge;
+    const progress = (state.edge - slider.min) / (slider.max - slider.min);
+    slider.style.setProperty("--progress", 100 * progress + "%");
+    render();
+  }
+
+  field.addEventListener('input', () => update(field.value));
+  slider.addEventListener('input', () => {
+    // Snap drags to tenths of a centimetre. Typing keeps full decimal precision.
+    const value = Number(slider.value);
+    field.value = value < .1 || value >= 1e15
+      ? value.toLocaleString('en-US', { useGrouping: false, maximumSignificantDigits: 15 })
+      : String(Math.round(value * 10) / 10);
+    update(field.value, true);
+  });
+
+  // Rotate an orthonormal basis around the screen axes, then project onto x,y.
+  function rotate(yaw, pitch) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    state.axes = state.axes.map(([x, y, z]) => {
+      const depth = z * cy - x * sy;
+      return [x * cy + z * sy, y * cp + depth * sp, depth * cp - y * sp];
+    });
+  }
+
+  function svgElement(name, attrs = {}) {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (const [key, value] of Object.entries(attrs)) element.setAttribute(key, value);
+    return element;
+  }
+
+  const model = find('.projection');
+  const sign = (vertex, axis) => vertex & (1 << axis) ? 1 : -1;
+
+  function project() {
+    // Bounded visual zoom keeps all eight corners and the dimension in frame.
+    const half = 28 + 72 * state.edge / (state.edge + 1);
+    const vertices = Array.from({ length: 8 }, (_, vertex) => {
+      const coord = dim => state.axes.reduce((sum, basis, i) =>
+        sum + half * sign(vertex, i) * basis[dim], 0);
+      return [coord(0), coord(1)];
+    });
+    const ink = document.createDocumentFragment();
+    const outlines = [];
+    const hidden = [];
+    let dimension;
+    for (let axis = 0; axis < 3; axis++) {
+      const [x, y, z] = state.axes[axis];
+      const u = (axis + 1) % 3, v = (axis + 2) % 3;
+      const origin = z > 0 ? 1 << axis : 0;
+      const corners = [origin, origin | (1 << u), origin | (1 << u) | (1 << v), origin | (1 << v)];
+      const light = Math.sign(z) * (-.56 * x - .83 * y);
+      const tint = `hsl(${133 - 32 * light}, ${39 + 17 * light}%, ${69 + 21 * light}%)`;
+      ink.append(svgElement('polygon', {
+        points: corners.map(i => vertices[i].join(',')).join(' '),
+        fill: tint, 'fill-opacity': .88, stroke: 'none'
+      }));
+
+      // Each edge belongs to two faces. Only edges behind both are dashed.
+      for (let i = 0; i < 8; i++) {
+        if (sign(i, axis) === 1) continue;
+        const p = vertices[i], q = vertices[i | (1 << axis)];
+        const frontU = sign(i, u) * state.axes[u][2] > 0;
+        const frontV = sign(i, v) * state.axes[v][2] > 0;
+        const path = 'M' + p + 'L' + q;
+        if (frontU || frontV) outlines.push(path);
+        else hidden.push(path);
+        if (frontU === frontV) continue;
+
+        // Place a on a long silhouette edge, biased towards the lower left.
+        const dx = q[0] - p[0], dy = q[1] - p[1];
+        const length = Math.hypot(dx, dy);
+        if (length < half) continue;
+        const side = Math.sign(dx * p[1] - dy * p[0]);
+        const nx = -side * dy / length, ny = side * dx / length;
+        const score = length / half + ny - .66 * nx;
+        if (!dimension || score > dimension.score) dimension = { p, q, nx, ny, score };
+      }
+    }
+    ink.append(svgElement('path', { d: hidden.join(''), 'stroke-dasharray': '6 7', opacity: .48, 'stroke-width': 2 }));
+    ink.append(svgElement('path', { d: outlines.join('') }));
+    if (dimension) {
+      const { p, q, nx, ny } = dimension;
+      const shift = ([x,y], d) => [x + nx * d, y + ny * d];
+      const mid = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      const [x, y] = shift(mid, 39);
+      const ticks = [p,q].map(point => 'M' + shift(point, 8) + 'L' + shift(point, 24));
+      ink.append(svgElement('path', {
+        d: 'M' + shift(p, 16) + 'L' + shift(q, 16) + ticks.join(''), 'stroke-width': 1.8
+      }));
+      const label = svgElement('text', { x, y });
+      label.textContent = 'a';
+      ink.append(label);
+    }
+    model.replaceChildren(ink);
+  }
+
+  function render() {
+    if (!state.edge) return;
+    if (interactive) {
+      try {
+        project();
+        return;
+      } catch {
+        interactive = false;
+      }
+    }
+    model.style.display = 'none';
+    fallback.style.display = '';
+    fallback.style.transform = 'scale(' + (.55 + .75 * state.edge / (state.edge + 2)) + ')';
+    scene.classList.remove('can-rotate');
+    scene.removeAttribute('tabindex');
+    drawing.setAttribute('aria-label', en.diagram);
+    caption.textContent = en.diagram;
+  }
+
+  scene.addEventListener('pointerdown', event => {
+    if (!interactive || !event.isPrimary || event.button !== 0 || !state.edge) return;
+    scene.setPointerCapture(event.pointerId);
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  });
+  scene.addEventListener('pointermove', event => {
+    if (!drag || drag.id !== event.pointerId) return;
+    const speed = Math.PI / scene.clientWidth;
+    rotate((event.clientX - drag.x) * speed, (event.clientY - drag.y) * speed);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
+    render();
+  });
+  scene.addEventListener('lostpointercapture', () => { drag = null; });
+  scene.addEventListener('keydown', event => {
+    const turn = { ArrowLeft: [-.15, 0], ArrowRight: [.15, 0], ArrowUp: [0, -.15], ArrowDown: [0, .15] }[event.key];
+    if (!turn || !interactive || !state.edge) return;
+    event.preventDefault();
+    rotate(...turn);
+    render();
+  });
+
+  function reset() {
+    state.axes = [[1,0,0],[0,1,0],[0,0,1]];
+    rotate(-.64, .49);
+    field.value = '2';
+    update(field.value);
+  }
+
+  function setActive(active, example) {
+    find('#lesson').classList.toggle('cube-open', active);
+    view.hidden = calc.hidden = !active;
+    find('.status').hidden = active;
+    if (!active) return;
+    if (state.axes) {
+      if (example) reset();
+      return;
+    }
+    interactive = !!(window.PointerEvent && scene.setPointerCapture && model.replaceChildren);
+    if (interactive) {
+      fallback.style.display = 'none';
+      scene.classList.add('can-rotate');
+      scene.tabIndex = 0;
+      drawing.setAttribute('aria-label', en.cubeLabel);
+      caption.textContent = en.rotate;
+    }
+    reset();
+  }
+
+  function placeSlider(onModel) {
+    const parent = find(onModel ? '.mobile-edge' : '.edge-tools');
+    if (slider.parentNode !== parent) parent.append(slider);
+  }
+  find('.reset-cube').addEventListener('click', reset);
+  return { setActive, reset, placeSlider };
 })();
 </script>
 <script>(() => {
@@ -666,8 +1157,8 @@ const folios = (() => {
   find('#index-title em').textContent = en.contents;
   contents.textContent = en.contents;
   find('#forward span').textContent = en.next;
-  find('#model h3').textContent = en.model;
-  find('#calculator h3').textContent = en.calculator;
+  find('#model > h3').textContent = en.model;
+  find('#calculator > h3').textContent = en.calculator;
   find('.status').textContent = en.pending;
 
   for (const group of en.groups) {
@@ -693,6 +1184,7 @@ const folios = (() => {
   // Keep both panels mounted when switching tabs or rotating the device.
   function selectTab(active) {
     selected = active;
+    if (current === 3) cube.placeSlider(narrow.matches && selected === 0);
     tabs.forEach((tab, i) => {
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       const chosen = i === active;
@@ -728,6 +1220,7 @@ const folios = (() => {
     finishTurn();
     const before = reduce.matches ? null : snapshot(from ? book : front);
     current = page;
+    cube.setActive(page === 3, from === 0);
     front.hidden = page !== 0;
     book.hidden = page === 0;
     index.hidden = page !== 1;
@@ -803,7 +1296,7 @@ const folios = (() => {
     const reverse = from > to;
     const [low, high] = reverse ? [after, before] : [before, after];
     const cover = Math.min(from, to) === 0;
-    const spreads = route(low, high, Math.min(from, to), Math.max(from, to));
+    const spreads = cover ? [low, high] : route(low, high, Math.min(from, to), Math.max(from, to));
     const single = narrow.matches;
     const { width, height, x, y } = high.rect;
     const leafWidth = single ? width : width / 2;
@@ -905,6 +1398,7 @@ const folios = (() => {
     travel.onfinish = () => { if (active === layer) finishTurn(); };
   }
 
+  find('[data-label="lesson"]').addEventListener('click', () => show(3));
   open.addEventListener('click', () => show(1));
   contents.addEventListener('click', () => show(1));
   previous.addEventListener('click', () => show(current - 1));

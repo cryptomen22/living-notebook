@@ -1,4 +1,4 @@
-"""Stage 2 regression checks. Run from repo root with Python Playwright and Chromium."""
+"""Notebook navigation checks. Run from repo root with Python Playwright and Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -52,7 +52,7 @@ def check(page, width, height):
                 assert page.evaluate('document.documentElement.scrollHeight <= innerHeight')
             return
         assert find('#lesson-title').inner_text().startswith(f'{number:02} · ')
-        assert find('.status').is_visible()
+        assert find('.status').is_visible() == (number != 3)
         assert find('#forward').is_disabled() == (number == 12)
         assert find('#tabs').is_visible() == narrow
         assert find('#model').is_visible()
@@ -62,6 +62,10 @@ def check(page, width, height):
 
     verify(0)
     activate('[data-label="lesson"]')
+    verify(3)
+    activate('#contents')
+    activate('#previous')
+    activate('[data-label="guide"]')
     assert find('dialog').is_visible()
     activate('dialog button')
     assert find('[data-label="resume"]').is_disabled()
@@ -86,8 +90,8 @@ def check(page, width, height):
         find("#model").wait_for(state="hidden")
         assert find('#calculator').is_visible()
         activate('#explore')
-        assert find('#model input').input_value() == '4'
-        find('#model input').evaluate('input => input.remove()')
+        assert find('#model input:not([type=range])').input_value() == '4'
+        find('#model input:not([type=range])').evaluate('input => input.remove()')
     for selector, number in [('#forward', 9), ('#previous', 8), ('#contents', 1), ('#previous', 0)]:
         activate(selector)
         verify(number)
